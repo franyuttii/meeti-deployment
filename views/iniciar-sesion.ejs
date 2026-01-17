@@ -1,0 +1,16 @@
+<main class="contenedor contenedor-formularios">
+    <h1><%= nombrePagina %></h1>
+    <form action="/iniciar-sesion" method="POST" class="default-form">
+        <div class="campo">
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" placeholder="Tu Email">
+        </div>
+        <div class="campo">
+            <label for="password">Contraseña</label>
+            <input type="password" name="password" id="password" placeholder="Tu Contraseña" >
+        </div>
+        <div class="campo enviar">
+            <input type="submit" value="Iniciar Sesión" class="btn btn-rosa">
+        </div>
+    </form>
+</main>

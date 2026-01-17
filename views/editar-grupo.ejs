@@ -1,0 +1,36 @@
+<main class="contenedor contenedor-formularios no-padding">
+    <h1><%= nombrePagina %></h1>
+
+    <form class="default-form" method="POST">
+        <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input value="<%= grupo.nombre%>" type="text" id="nombre" name="nombre" placeholder="Nombre del Grupo">
+        </div>
+        <div class="campo">
+            <label for="descripcion">Descripción</label>
+            <div class="contenedor-editor">
+                <input type="hidden" name="descripcion" id="x" value="<%= grupo.descripcion %>">
+                <trix-editor input="x"></trix-editor>
+            </div>
+        </div>
+        <div class="campo">
+            <label for="categoria">Categoría</label>
+            <select name="categoriaId" id="">
+                <option value="" disabled>--Elige una categoría--</option>
+                <% categorias.forEach(categoria => { %>
+                    <option 
+                      value="<%= categoria.id%>" 
+                      <%= (parseInt(grupo.categoriaId) == parseInt(categoria.id)) ? 'selected' : '' %>
+                    ><%= categoria.nombre%></option>
+                <% }) %>
+            </select>
+        </div>
+        <div class="campo">
+            <label for="url">Sitio Web</label>
+            <input type="url" id="url" name="url" placeholder="URL del sitio web" value="<%= grupo.url %>">
+        </div>
+        <div class="campo enviar">
+            <input type="submit" value="Guardar Cambios" class="btn btn-rosa">
+        </div>
+    </form>
+</main>

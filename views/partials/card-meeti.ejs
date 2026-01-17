@@ -1,0 +1,29 @@
+<div class="card">
+    <% if(meeti.grupo.imagen) {%>
+        <img src="/uploads/grupos/<%= meeti.grupo.imagen %>">
+    <% } else {%>
+        <img src="/img/meeti.jpg" alt="">
+    <% }%>
+    <div class="card-texto">
+        <p class="fecha">
+          <% moment.locale('es') %>
+          <% const fecha = `${meeti.fecha} ${meeti.hora}`%>
+          <%= moment(fecha).format('LLLL') %> horas
+        </p>
+        <a href="/meeti/<%= meeti.slug %>">
+            <h3><%= meeti.titulo %></h3>
+        </a>
+        <div class="info-autor">
+            <% if(meeti.usuario.imagen) { %>
+              <img src="/uploads/perfiles/<%= meeti.usuario.imagen %>" alt="" class="imagen">
+            <%} else { %>
+              <div class="imagen">
+              </div>
+            <% } %>
+            <div class="informacion">
+                <p>Organizado por:</p>
+                <p class="autor">Juan Pablo De la torre Valdez</p>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,158 @@
+<div class="encabezado-evento">
+  <div class="contenedor">
+    
+    <div class="resumen-evento">
+      
+      <h1><%= meeti.titulo %></h1>
+
+      <div class="info-autor">
+        
+        <div class="imagen">
+          <% if(meeti.usuario.imagen) {%>
+            <img src="/uploads/perfiles/<%= meeti.usuario.imagen %>" alt="">
+          <% }%>
+        </div>
+
+        <div class="informacion">
+          <p>Organizado por:</p>
+
+          <p class="autor">
+            <a href="/usuarios/<%= meeti.usuario.id %>"><%= meeti.usuario.nombre %></a> Creador de:
+            <a href="/grupos/<%= meeti.grupo.id %>"><%= meeti.grupo.nombre %></a>
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="pregunta-asistencia">
+      <% if(usuario.id) {%>
+        <% const existe = meeti.interesados.includes(usuario.id) %>
+        <form action="/confirmar-asistencia/<%= meeti.slug %>" id="confirmar-asistencia">
+          <p>¿Asistirás?</p>
+          <% if(existe) { %>
+            <!-- El usuario ya confirmo su asistencia -->
+            <input type="hidden" id="accion" value="cancelar">
+            <input type="submit" value="Cancelar" class="btn btn-rojo">
+          <% } else {%>
+            <!-- El usuario no ha confirmado su asistencia -->
+            <input type="hidden" id="accion" value="confirmar">
+            <input type="submit" value="Si" class="btn btn-azul">
+          <% } %>
+          <div id="mensaje"></div>
+        </form>
+      <%} else {%>
+        <p>Incia Sesión para confirmar tu asistencia</p>
+      <% }%>
+    </div>
+
+  </div>
+</div>
+
+<main class="contenido-evento">
+  <div class="contenedor">
+    
+    <div class="informacion-evento">
+      
+      <div class="descripcion">
+        <% if(meeti.grupo.imagen){ %>
+          <img src="/uploads/grupos/<%= meeti.grupo.imagen %>" alt="">
+        <% } %>
+         <%- meeti.descripcion %>
+      </div>
+
+      <div class="asistentes">
+        <div class="titulo">
+          <h3><%= meeti.interesados.length %> Asistentes</h3>
+          <a href="/asistentes/<%= meeti.slug %>">Ver Todos</a>
+        </div>
+      </div>
+
+
+      <div class="comentarios">
+        <h2>Comentarios</h2>
+
+        <% if(comentarios.length > 0) {%>
+          <% comentarios.forEach(comentario => { %>
+            <div class="comentario">
+              <div class="imagen">
+                <% if(comentario.usuario.imagen) { %>
+                  <img src="/uploads/perfiles/<%= comentario.usuario.imagen %>" alt="">
+                <%} %>
+              </div>
+              <div class="texto">
+                <p><%= comentario.mensaje %></p>
+                <p>Escrito por: <a href="/usuarios/<%= comentario.usuario.id %>"><%= comentario.usuario.nombre %></a></p>
+
+                <% if(comentario.usuarioId === usuario.id || meeti.usuarioId === usuario.id) { %>
+                  <form action="/eliminar-comentario" method="post" class="eliminar-comentario">
+                    <input type="hidden" name="idComentario" value="<%= comentario.id %>">
+                    <input type="submit" value="Eliminar" class="btn btn-azul">
+                  </form>
+                <% }%>
+
+              </div>
+            </div>
+          <% }) %>
+        <%} else { %>
+          <p>No hay comentarios.</p>
+        <% }%>
+
+
+        <!-- Formulario de Comentarios -->
+         <% if(usuario.id) {%>
+          <form action="/meeti/<%= meeti.id %>" class="default-form comentarios" method="POST">
+            <legend>Agrega un comentario</legend>
+            <div class="campo">
+              <label for="comentario">Comentario</label>
+              <textarea name="comentario" id="comentario"></textarea>
+            </div>
+            <div class="campo enviar">
+              <input type="submit" value="Enviar" class="btn btn-rosa">
+            </div>
+          </form>
+        <% } else {%>
+          <p>Inicia Sesión para agregar un comentario</p>
+        <%}%>
+        <!-- Form Comentarios -->
+
+      </div>
+
+    </div> 
+
+    <aside class="informacion">
+      <div class="fecha">
+        <% moment.locale('es'); %>
+        <% const fecha = meeti.fecha + ' '+ meeti.hora; %>
+        <p><%= moment(fecha).format('LLLL')%> horas</p>
+      </div>
+      <div class="ubicacion">
+        <p><%= meeti.direccion %>, <%= meeti.ciudad %>, <%= meeti.estado %>, <%= meeti.pais %></p>
+      </div>
+
+      <!-- Mapa -->
+       <input type="hidden" name="lat" id="lat" value="<%= meeti.ubicacion.coordinates[0] %>">
+       <input type="hidden" name="lng" id="lng" value="<%= meeti.ubicacion.coordinates[1] %>">
+       <input type="hidden" name="direccion" id="direccion" value="<%= meeti.direccion %>">
+
+       <div id="ubicacion-meeti" style="min-height: 250px;">
+        
+       </div>
+
+    </aside>
+
+  </div>
+</main>
+
+<h2>Otros Meetis Cercanos</h2>
+<div class="contenedor cercanos">
+  <% if(cercanos.length) { %>
+    <% cercanos.forEach(meeti => { %>
+      <%- include ('partials/card-meeti')%>
+    <% }) %>
+  <% } else { %>
+    <p>No hay meetis cercanos</p>
+  <% }%>
+</div>
